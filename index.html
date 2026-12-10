@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Webtoon Portal Arsip — BPS Kabupaten Pekalongan</title>
+  <title>Portal Arsip Digital — BPS Kabupaten Pekalongan</title>
   <link rel="icon" type="image/png" href="logo-bps.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +28,6 @@
     body {
       min-height: 100vh;
       background-color: #E0F2FE;
-      /* Pola titik-titik halftone ala Webtoon/Komik */
       background-image:
         radial-gradient(#93C5FD 1.6px, transparent 1.6px),
         radial-gradient(#BAE6FD 1.6px, #E0F2FE 1.6px);
@@ -58,17 +57,36 @@
       align-items: center;
       justify-content: space-between;
       font-family: 'Fredoka', sans-serif;
-      font-size: 0.85rem;
       letter-spacing: 0.5px;
+    }
+
+    .ep-title-group {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .ep-main-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .ep-author {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #93C5FD;
+      margin-top: 2px;
     }
 
     .ep-tag {
       background: var(--bps-yellow);
       color: var(--ink);
-      padding: 3px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       font-weight: 700;
       font-size: 0.75rem;
+      flex-shrink: 0;
     }
 
     /* Panel 1: Sampul & Header */
@@ -81,7 +99,6 @@
       overflow: hidden;
     }
 
-    /* Garis kecepatan komik (speed lines) halus di sudut */
     .cover-panel::before {
       content: "";
       position: absolute;
@@ -143,7 +160,6 @@
       margin-bottom: 14px;
     }
 
-    /* Balon Dialog Webtoon */
     .speech-bubble {
       position: relative;
       z-index: 1;
@@ -152,7 +168,7 @@
       border: 2.5px solid var(--ink);
       border-radius: 18px;
       padding: 10px 16px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 700;
       color: var(--ink);
       box-shadow: 3px 3px 0px var(--ink);
@@ -181,7 +197,7 @@
       z-index: 1;
     }
 
-    /* Panel 2: Strip Komik Mini (Keuangan, Arsip, BMN, Data) */
+    /* Panel 2: Strip Komik 4 Bidang (Dapat Diklik) */
     .story-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -192,29 +208,40 @@
     }
 
     .mini-panel {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+      color: var(--ink);
       background: #FFFFFF;
       border: 2.5px solid var(--ink);
       border-radius: 14px;
-      padding: 8px 4px 6px;
+      padding: 8px 4px 7px;
       text-align: center;
       box-shadow: 3px 3px 0px var(--ink);
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
     }
 
     .mini-panel:hover {
-      transform: translateY(-3px);
+      transform: translate(-1px, -3px);
+      box-shadow: 5px 5px 0px var(--ink);
+    }
+
+    .mini-panel:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink);
     }
 
     .mini-panel svg {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       margin: 0 auto 4px;
       display: block;
     }
 
     .mini-caption {
       font-family: 'Fredoka', sans-serif;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       background: var(--ink);
       color: #FFFFFF;
@@ -227,6 +254,95 @@
     .mini-panel:nth-child(2) .mini-caption { background: var(--bps-green); }
     .mini-panel:nth-child(3) .mini-caption { background: var(--bps-orange); }
     .mini-panel:nth-child(4) .mini-caption { background: #7C3AED; }
+
+    /* Sub-menu BMN Expandable Drawer */
+    .bmn-drawer {
+      display: none;
+      background: #FFEDD5;
+      border-bottom: 3.5px solid var(--ink);
+      padding: 16px 18px;
+      animation: popSlide 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .bmn-drawer.open {
+      display: block;
+    }
+
+    @keyframes popSlide {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bmn-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .bmn-badge-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: var(--bps-orange);
+      color: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    .bmn-close-btn {
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 3px 9px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    .bmn-close-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    .bmn-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .bmn-sub-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 12px 8px;
+      color: var(--ink);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 3px 3px 0px var(--ink);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
+    }
+
+    .bmn-sub-card:hover {
+      transform: translateY(-2px);
+      background: #FEF9C3;
+    }
+
+    .bmn-sub-card:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
 
     /* Panel 3: Daftar Pohon Link Tahun */
     .links-section {
@@ -289,7 +405,7 @@
       font-family: 'Fredoka', sans-serif;
       font-size: 1.15rem;
       font-weight: 700;
-      background: var(--bps-blue); /* Warna cadangan agar tidak pernah putih kosong */
+      background: var(--bps-blue);
       color: #FFFFFF;
       padding: 10px 14px;
       border-radius: 12px;
@@ -301,9 +417,8 @@
     .comic-link-card:nth-child(2) .year-stamp { background: var(--bps-green); }
     .comic-link-card:nth-child(3) .year-stamp { background: var(--bps-orange); }
     .comic-link-card:nth-child(4) .year-stamp { background: #0284C7; }
-    .comic-link-card:nth-child(5) .year-stamp { background: #7C3AED; } 
-    .comic-link-card:nth-child(6) .year-stamp { background: #DB2777; } 
-    
+    .comic-link-card:nth-child(5) .year-stamp { background: #7C3AED; }
+    .comic-link-card:nth-child(6) .year-stamp { background: #DB2777; }
 
     .card-title {
       font-family: 'Fredoka', sans-serif;
@@ -352,8 +467,11 @@
   <div class="webtoon-canvas">
     <!-- Top Bar Episode -->
     <div class="episode-bar">
-      <span>PORTAL ARSIP DIGITAL</span>
-      <span class="ep-tag">EPS. 2024 – 2027</span>
+      <div class="ep-title-group">
+        <span class="ep-main-title">PORTAL ARSIP DIGITAL</span>
+        <span class="ep-author">by JustMaestro</span>
+      </div>
+      <span class="ep-tag">EPS. 2022 – 2027</span>
     </div>
 
     <!-- Panel 1: Cover Webtoon & Logo BPS -->
@@ -364,14 +482,14 @@
       <h1 class="comic-title">ARSIP BPS KAB. PEKALONGAN</h1>
       <p class="comic-subtitle">Keuangan • Arsip Tata Usaha • BMN • Dokumentasi</p>
       <div class="speech-bubble">
-        "Klik tahun di bawah untuk langsung buka folder Drive!"
+        "Klik menu bidang atau tahun di bawah untuk buka Google Drive!"
       </div>
     </header>
 
-    <!-- Panel 2: Strip Komik 4 Bidang (Ilustrasi Vektor Gaya Webtoon) -->
-    <section class="story-strip" aria-label="Ilustrasi Bidang Kerja">
+    <!-- Panel 2: Strip Komik 4 Bidang (Dapat Diklik) -->
+    <section class="story-strip" aria-label="Menu Bidang Kerja">
       <!-- Panel Keuangan -->
-      <div class="mini-panel">
+      <a id="linkKeuangan" href="#" target="_blank" rel="noopener noreferrer" class="mini-panel">
         <svg viewBox="0 0 64 64" fill="none">
           <rect x="10" y="16" width="44" height="32" rx="6" fill="#DBEAFE" stroke="#111827" stroke-width="3"/>
           <circle cx="32" cy="32" r="8" fill="#FACC15" stroke="#111827" stroke-width="2.5"/>
@@ -379,31 +497,31 @@
           <path d="M16 22H20M44 42H48" stroke="#111827" stroke-width="2.5" stroke-linecap="round"/>
         </svg>
         <div class="mini-caption">KEUANGAN</div>
-      </div>
+      </a>
 
       <!-- Panel Arsip -->
-      <div class="mini-panel">
+      <a id="linkArsip" href="#" target="_blank" rel="noopener noreferrer" class="mini-panel">
         <svg viewBox="0 0 64 64" fill="none">
           <path d="M10 22C10 18.6863 12.6863 16 16 16H26L30 21H48C51.3137 21 54 23.6863 54 27V44C54 47.3137 51.3137 50 48 50H16C12.6863 50 10 47.3137 10 44V22Z" fill="#DCFCE7" stroke="#111827" stroke-width="3"/>
           <rect x="18" y="29" width="28" height="4" rx="2" fill="#65A30D"/>
           <rect x="18" y="37" width="20" height="4" rx="2" fill="#111827"/>
         </svg>
         <div class="mini-caption">ARSIP</div>
-      </div>
+      </a>
 
-      <!-- Panel BMN -->
-      <div class="mini-panel">
+      <!-- Panel BMN (Tombol Buka Sub-Menu) -->
+      <button type="button" id="btnBmnToggle" class="mini-panel" aria-expanded="false">
         <svg viewBox="0 0 64 64" fill="none">
           <rect x="14" y="14" width="36" height="24" rx="4" fill="#FFEDD5" stroke="#111827" stroke-width="3"/>
           <path d="M26 38L23 48H41L38 38" fill="#F97316" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/>
           <line x1="19" y1="48" x2="45" y2="48" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
           <circle cx="32" cy="26" r="4" fill="#F97316"/>
         </svg>
-        <div class="mini-caption">BMN</div>
-      </div>
+        <div class="mini-caption">BMN ▾</div>
+      </button>
 
       <!-- Panel Laporan / Data -->
-      <div class="mini-panel">
+      <a id="linkLaporan" href="#" target="_blank" rel="noopener noreferrer" class="mini-panel">
         <svg viewBox="0 0 64 64" fill="none">
           <rect x="14" y="12" width="36" height="40" rx="5" fill="#F3E8FF" stroke="#111827" stroke-width="3"/>
           <rect x="21" y="32" width="5" height="12" rx="1.5" fill="#0066B3" stroke="#111827" stroke-width="2"/>
@@ -411,13 +529,21 @@
           <rect x="38" y="19" width="5" height="25" rx="1.5" fill="#F97316" stroke="#111827" stroke-width="2"/>
         </svg>
         <div class="mini-caption">LAPORAN</div>
+      </a>
+    </section>
+
+    <!-- Sub-Menu Khusus BMN (Muncul saat tombol BMN diklik) -->
+    <section class="bmn-drawer" id="bmnDrawer" aria-label="Sub Menu BMN">
+      <div class="bmn-drawer-header">
+        <span class="bmn-badge-title">PILIH DIREKTORI BMN:</span>
+        <button type="button" class="bmn-close-btn" id="btnBmnClose">✕ Tutup</button>
       </div>
+      <div class="bmn-grid" id="bmnSubList"></div>
     </section>
 
     <!-- Panel 3: Tombol Link Google Drive Per Tahun -->
     <main class="links-section">
       <div class="section-narration">PILIH DIREKTORI TAHUN:</div>
-
       <div class="link-list" id="linkList"></div>
     </main>
 
@@ -429,7 +555,21 @@
 
   <script>
     // =========================================================
-    // ISI LINK GOOGLE DRIVE PER TAHUN DI SINI
+    // 1. ISI LINK GOOGLE DRIVE MENU BIDANG (ATAS) DI SINI
+    // =========================================================
+    const LINK_BIDANG = {
+      keuangan: "https://drive.google.com/drive/folders/1ik7i5yBser9C-TGkEvqSzhOgbNOClXtH?usp=drive_link",
+      arsip: "https://drive.google.com/drive/folders/LINK_DRIVE_ARSIP",
+      laporan: "https://drive.google.com/drive/folders/LINK_DRIVE_LAPORAN",
+      bmn: [
+        { nama: "Penghapusan", url: "https://drive.google.com/drive/folders/1gaBjchNvtci-9Pr9004GessauR9nBiQI" },
+        { nama: "PSP", url: "https://drive.google.com/drive/folders/1mfZL9xOCUNxf2qX9nVXuLA96tlIeVS0G" },
+        { nama: "BAST", url: "https://drive.google.com/drive/folders/1KpTUpP_SGPb7vQxb_5rBiCqi_sDtC3LI" }
+      ]
+    };
+
+    // =========================================================
+    // 2. ISI LINK GOOGLE DRIVE PER TAHUN (2022–2027) DI SINI
     // =========================================================
     const LINK_DRIVE = [
       { tahun: "2022", url: "https://drive.google.com/drive/folders/1a9YD-3b8IOpGzUKUE-NClBc8sK3usUOC" },
@@ -440,6 +580,36 @@
       { tahun: "2027", url: "https://drive.google.com/drive/folders/1diMC7sPXBbW-lcPsS0z1SDcHMjOfF51_?usp=drive_link" }
     ];
 
+    // Pasang Link Bidang Keuangan, Arsip, Laporan
+    document.getElementById("linkKeuangan").href = LINK_BIDANG.keuangan;
+    document.getElementById("linkArsip").href = LINK_BIDANG.arsip;
+    document.getElementById("linkLaporan").href = LINK_BIDANG.laporan;
+
+    // Render 3 Sub-Menu BMN (Penghapusan, PSP, BAST)
+    const bmnSubListEl = document.getElementById("bmnSubList");
+    bmnSubListEl.innerHTML = LINK_BIDANG.bmn.map(item => `
+      <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="bmn-sub-card">
+        <span>${item.nama}</span>
+        <span style="font-size: 0.72rem; background: #FACC15; padding: 2px 8px; border-radius: 6px; border: 1.5px solid #111827;">BUKA ↗</span>
+      </a>
+    `).join("");
+
+    // Logika Buka/Tutup Sub-Menu BMN
+    const btnBmnToggle = document.getElementById("btnBmnToggle");
+    const btnBmnClose = document.getElementById("btnBmnClose");
+    const bmnDrawer = document.getElementById("bmnDrawer");
+
+    btnBmnToggle.addEventListener("click", () => {
+      const isOpen = bmnDrawer.classList.toggle("open");
+      btnBmnToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    btnBmnClose.addEventListener("click", () => {
+      bmnDrawer.classList.remove("open");
+      btnBmnToggle.setAttribute("aria-expanded", "false");
+    });
+
+    // Render Kartu Tahun (2022 - 2027)
     const listEl = document.getElementById("linkList");
     listEl.innerHTML = LINK_DRIVE.map(item => `
       <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="comic-link-card">
